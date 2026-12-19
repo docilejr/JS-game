@@ -36,15 +36,11 @@ body{font-family:"DotGothic16","Noto Sans TC",sans-serif;color:var(--ink)}
 #avf.hurt :is(.avatar-fallback,canvas){filter:sepia(1) hue-rotate(-40deg) saturate(3)}
 #avf.hurt{animation:jit .4s}
 @keyframes jit{25%{transform:translate(-4px,0)}50%{transform:translate(4px,0)}75%{transform:translate(-2px,0)}}
-.rep-end{position:absolute;left:38px;width:64px;text-align:center;font:48px/1 VT323,monospace}
-.rep-end.plus{top:352px;color:#ac3232}
-.rep-end.minus{top:813px;color:#21245a}
+/* The sprite uses 4 CSS pixels per image pixel. Its track spans rows 24 to 125. */
 #repBar,.rep-marker{background-image:url("../png/Reputation_Bar.png");background-repeat:no-repeat;background-size:64px 600px}
-#repBar{position:absolute;left:38px;top:407px;width:64px;height:408px;background-position:0 -96px}
-#repBar::after{content:"";position:absolute;bottom:calc(100% + 14px);left:-4px;right:-4px;height:4px;
- background:#ac3232;pointer-events:none}
-.rep-marker{position:absolute;z-index:1;left:0;top:var(--reputation-position,40%);width:64px;height:28px;
- translate:0 -50%;background-position:0 -64px;display:grid;place-items:center;
+#repBar{position:absolute;left:38px;top:312px;width:64px;height:536px}
+.rep-marker{position:absolute;z-index:1;left:0;top:calc(98px + 404px * var(--reputation-progress,.4));width:64px;height:28px;
+ translate:0 -50%;background-position:0 -560px;display:grid;place-items:center;
  color:#252535;font:22px/1 VT323,monospace;transition:top .12s steps(4)}
 .tube,.ico,.lamp{position:absolute;background-image:url("../png/Stats-Meters.png");background-repeat:no-repeat}
 .tube{top:372px;width:65px;height:361px}
@@ -112,8 +108,6 @@ body{font-family:"DotGothic16","Noto Sans TC",sans-serif;color:var(--ink)}
 .row .im.two{font-size:70px;letter-spacing:-6px}
 .row .life{position:absolute;left:29px;right:80px;bottom:9px;height:3px}
 .row .life i{display:block;height:100%;background:#a33039;width:0}
-.row .key{position:absolute;left:9px;top:11px;width:15px;height:20px;color:#314d58;
- font:17px VT323,monospace;display:grid;place-items:center}
 .row .empt{font-size:21px;color:#455f68}
 .row:focus-visible{outline:3px solid #b27b00;outline-offset:-3px}
 /* headline editor */
@@ -173,7 +167,7 @@ body{font-family:"DotGothic16","Noto Sans TC",sans-serif;color:var(--ink)}
  padding:clamp(12px,3vmin,28px);background:#18394785}
 #modal[hidden]{display:none}
 #box{width:min(720px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;background:#e3e3e3;border:6px solid #20303f;box-shadow:inset 6px 6px 0 #fff,inset -6px -6px 0 #9badb7,10px 10px 0 #000a;padding:clamp(14px,3vmin,30px) clamp(14px,4vmin,34px);font-size:clamp(16px,2.4vmin,21px);line-height:1.5}
-#modal.intro #box{width:min(880px,100%)}
+#modal.intro #box{width:min(880px,100%);max-height:none;overflow:visible;transform:scale(var(--intro-scale,1))}
 #box h1{margin:0 0 10px;font-size:clamp(26px,5vmin,44px);font-weight:400;line-height:1.15}
 #box h1 em{font-style:normal;color:#c21b1b}
 #box ul{margin:8px 0;padding-left:22px}
@@ -204,11 +198,12 @@ kbd{font:20px VT323;background:#20303f;color:#fff;padding:0 6px}
 #pols{position:absolute;left:345px;top:24px;width:290px;display:flex;flex-wrap:wrap;gap:6px;z-index:3}
 #pols .pc{background:#e6e9ee;border:3px solid #20303f;padding:1px 8px;font-size:15px;box-shadow:3px 3px 0 #0006}
 #pols .pl{font-size:15px;color:#dfe7ef;width:100%}
-#streak{position:absolute;left:1022px;top:24px;width:220px;z-index:3;padding:4px 8px;color:#dce5ec;font-size:14px;visibility:hidden}
-#streak b{font:40px VT323,monospace;line-height:1;color:#dfe7ef;font-weight:400}
-#streak.on{visibility:visible;color:#d4ef2a}#streak.on b{color:#d4ef2a}
+#streak,#chaosN{position:absolute;top:48px;translate:0 -50%;white-space:nowrap}
+#streak{left:1028px;z-index:3;padding:4px 12px;background:#29370f;border:4px solid #141c08;box-shadow:4px 4px 0 #0008;color:#d4ef2a;font-size:15px;line-height:1.2;visibility:hidden;transform-origin:left center}
+#stN{font:40px/1 VT323,monospace}
+#stBonus{font-weight:700}
+#streak.on{visibility:visible}
 #streak.pop2{animation:pp .35s steps(3)}
-#pauseB{position:absolute;right:18px;top:11px;width:32px;height:25px;border:2px solid #586f8c;background:#dce5ee;font:20px VT323,monospace;cursor:pointer;padding:0}
 .tube.near{animation:meter-near .4s steps(2) infinite}
 @keyframes meter-near{50%{filter:drop-shadow(0 0 4px #ffc33a)}}
 @keyframes near{50%{border-color:#ffc33a;box-shadow:0 0 16px #ffc33a}}
@@ -252,7 +247,7 @@ kbd{font:20px VT323;background:#20303f;color:#fff;padding:0 6px}
 .ch.cm>span{background:#fff;color:#a0101a;border:4px solid #c21b1b;padding:6px 12px;font-size:22px;box-shadow:5px 5px 0 #c21b1b88}
 .ch.tag>span{background:#20303f;color:#ff4a5a;border:3px solid #ff4a5a;padding:2px 10px;font:40px VT323,monospace}
 .ch.crack>span{width:var(--cw);height:8px;background:repeating-linear-gradient(90deg,#c21b1b 0 18px,#0000 18px 24px);box-shadow:0 0 0 2px #4a0006}
-#chaosN{position:absolute;left:1290px;top:10px;z-index:33;background:#c21b1b;color:#fff;border:4px solid #4a0006;padding:2px 10px;font-size:18px;box-shadow:4px 4px 0 #0008;display:none}
+#chaosN{right:1028px;z-index:33;background:#c21b1b;color:#fff;border:4px solid #4a0006;padding:2px 10px;font-size:18px;box-shadow:4px 4px 0 #0008;display:none}
 #chaosN b{font:30px VT323,monospace;font-weight:400;margin-left:6px}
 .src0{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:22px;color:#354954}
 .hlp{background:#fff4;border:3px solid #537381;padding:15px 18px;font-size:43px;line-height:1.28;
@@ -300,17 +295,15 @@ kbd{font:20px VT323;background:#20303f;color:#fff;padding:0 6px}
 <div id="wrap"><div id="stage">
   <div id="deskUI">
   <section id="left">
-    <div id="cap">第 <span class="n" id="rN" style="font-size:32px;margin:0 6px">1</span>/ 5 局<button id="pauseB" title="暫停（P）">II</button></div>
+    <div id="cap">第 <span class="n" id="rN" style="font-size:32px;margin:0 6px">1</span>/ 5 局</div>
     <div id="lp">
       <div id="avf" role="img" aria-label="小編，平常表情">
         <div class="avatar-fallback" aria-hidden="true"></div>
         <img class="avatar-sprite" id="avatarSprite" alt="" src="../png/head-body.png">
       </div>
-      <span class="rep-end plus" aria-hidden="true">+</span>
       <div id="repBar" role="meter" aria-label="名譽" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="20">
         <span class="rep-marker" aria-hidden="true"><span id="repN">+20</span></span>
       </div>
-      <span class="rep-end minus" aria-hidden="true">−</span>
       <div class="tube" id="tEye" role="meter" tabindex="0" aria-label="點擊" aria-valuemin="0" aria-describedby="eyeTip">
         <div class="in"><div class="f" id="fEye"></div><i class="meter-target" aria-hidden="true" hidden></i></div>
         <div class="meter-tip" id="eyeTip" role="tooltip"></div>
@@ -330,7 +323,7 @@ kbd{font:20px VT323;background:#20303f;color:#fff;padding:0 6px}
     </div>
   </section>
   <section id="live" aria-label="LIVE"><div id="scr"><div class="empty">尚未發布新聞</div></div></section>
-  <div id="pols"></div><div id="mis" hidden></div><div id="streak">可信連擊 <b id="stN">×0</b><div id="stD">連續發布正確新聞，點擊有加成</div></div><div id="coach" hidden></div><div id="banner"></div>
+  <div id="pols"></div><div id="mis" hidden></div><div id="streak">可信連擊 <b id="stN">×0</b><div>點擊 <strong id="stBonus">+0%</strong></div></div><div id="coach" hidden></div><div id="banner"></div>
   <div id="chaos"></div><div id="chaosN">社會混亂度<b id="chaosV">0</b></div>
   <div id="msgs"></div>
   <canvas id="fx" width="1600" height="900"></canvas><div id="flash"></div>
@@ -583,7 +576,11 @@ function publish(){const n=S.sel;if(!S.run||!n)return;const sb=$('editorPublish'
  const el=$('p'+n.id);if(el){const[x,y]=pos(el);setTimeout(()=>burst(x,y,'#d4ef2a',22),150)}}
 const subRate=()=>S.rep>0?S.rep/100*BAL.subP*(has('comm')?1.3:1)*Math.max(0,1-S.subs/BAL.subCap):0;
 const postSubRate=(n,credibility)=>n.st==='bad'?0:subRate()*credibility/10;
-function renderStreak(){const st=$('streak');st.classList.toggle('on',S.streak>0);$('stN').textContent='×'+S.streak;$('stD').textContent=S.streak?'點擊 +'+Math.round((mult()-1)*100)+'%（最多 +20%）':'連續發布正確新聞，點擊有加成'}
+function renderStreak(){
+ $('streak').classList.toggle('on',S.streak>0);
+ $('stN').textContent='×'+S.streak;
+ $('stBonus').textContent='+'+Math.round((mult()-1)*100)+'%';
+}
 function streakUp(announce=true){
  S.streak++;
  if(V==='B')S.rs.okPub=(S.rs.okPub||0)+1;
@@ -668,7 +665,7 @@ const stTxt=n=>n.st==='ok'?'<span style="color:#2b7a1a">✓正確</span>':n.st==
 const verifyLabels={none:'未查證',prog:'查證中',bad:'證實錯誤',ok:'證實正確',fabricated:'造假警示'};
 function renderRows(){
  const activeId=$('rows').contains(document.activeElement)?document.activeElement.id:'';
- $('rows').innerHTML=S.slots.map((n,i)=>n?`<div class="row ${n.nw?'new':''} ${n.gold?'gold':''} ${n.cold?'cold':''} ${dg?.g&&dg.nid===n.id?'dragging':''}" id="r${n.id}" data-i="${i}" role="button" tabindex="0" aria-haspopup="dialog"><span class="key">${i+1}</span>${n.gold?'<span class="badge">獨家</span>':''}${n.cold?'<span class="coldb">冷掉了</span>':''}
+ $('rows').innerHTML=S.slots.map((n,i)=>n?`<div class="row ${n.nw?'new':''} ${n.gold?'gold':''} ${n.cold?'cold':''} ${dg?.g&&dg.nid===n.id?'dragging':''}" id="r${n.id}" data-i="${i}" role="button" tabindex="0" aria-haspopup="dialog">${n.gold?'<span class="badge">獨家</span>':''}${n.cold?'<span class="coldb">冷掉了</span>':''}
  <div><div class="t">${V==='C'?`<span class="src s${n.src}">${SRC[n.src]}</span>`:''}${n.who?`<span class="who">${n.who}</span>傳來一則消息`:htmlText(n.base)}</div>${V==='C'&&n.clue?`<span class="clue">⚠ ${n.clue}</span>`:''}<div class="bw"><div class="bar"><i style="width:${n.st==='ok'||n.st==='bad'?100:n.prog}%;${n.st==='ok'?'background:#3b8a2a':n.st==='bad'?'background:#c21b1b':''}"></i></div><b>${stTxt(n)}</b></div></div>
  <span class="sep"></span><div class="im ${n.imp===10?'two':''}" style="color:${IMPC(n.imp)}">${n.imp}</div><div class="life"><i></i></div></div>`:`<div class="row empty"><span class="empt">等待新聞進來……</span></div>`).join('');
  S.slots.forEach(n=>n&&(n.nw=0));
@@ -834,7 +831,7 @@ function renderStats(hold){const t=Math.max(0,S.time),m=Math.floor(t/60),s=Math.
  updateAvatar(K);
  if(shown.r!==rep){
   const meter=$('repBar');
-  meter.style.setProperty('--reputation-position',(50-rep/2)+'%');
+  meter.style.setProperty('--reputation-progress',(100-rep)/200);
   meter.setAttribute('aria-valuenow',rep);
   $('repN').textContent=rep>0?'+'+rep:rep<0?'−'+Math.abs(rep):'0';
   if(shown.r!==undefined)pop($('repN'));
@@ -964,12 +961,23 @@ function checkBankruptcy(){
  $('restart').onclick=start;
  return true;
 }
+function fitIntro(){
+ const modal=$('modal'),box=$('box');
+ if(modal.hidden||!modal.classList.contains('intro'))return;
+ const {paddingTop,paddingBottom}=getComputedStyle(modal);
+ const available=modal.clientHeight-parseFloat(paddingTop)-parseFloat(paddingBottom);
+ box.style.setProperty('--intro-scale',Math.min(1,available/box.offsetHeight));
+}
+const introResize=new ResizeObserver(fitIntro);
+introResize.observe($('modal'));
+introResize.observe($('box'));
 function show(h,intro=false){
  const modal=$('modal'),box=$('box');
  box.innerHTML=h;
  modal.classList.toggle('intro',intro);
  modal.hidden=false;
  box.scrollTop=0;
+ if(intro)fitIntro();
  const b=box.querySelector('.btn');
  if(b)setTimeout(()=>b.focus({preventScroll:true}),30);
 }
@@ -1114,7 +1122,6 @@ if(V==='A'){
  addEventListener('pointercancel',endDrag);
  addEventListener('blur',endDrag);
 }
-$('pauseB').onclick=()=>{if(S.paused)resume();else pause()};
 addEventListener('keydown',e=>{
  if(e.key==='p'||e.key==='P'){if(S.paused)resume();else pause();return;}
  if(!$('modal').hidden)return;
