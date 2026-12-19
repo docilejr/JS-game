@@ -14,29 +14,35 @@
 html,body{margin:0;height:100%;background:#264e64;overflow:hidden;user-select:none}
 body{font-family:"DotGothic16","Noto Sans TC",sans-serif;color:var(--ink)}
 .n{font-family:"VT323",monospace}
-#wrap{position:fixed;inset:0;overflow:hidden}
+#wrap{position:fixed;inset:0;overflow:hidden;
+ background:linear-gradient(#264e64 0 50%,#7bb1b7 50% 100%)}
+#wrap.sprite-cursor-active,#wrap.sprite-cursor-active *{cursor:none!important}
 #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;
- background:#264e64 url("../png/Desk-Background.png") repeat-x;overflow:hidden;image-rendering:pixelated}
+ background:#264e64 url("../png/FullBack.png") center / contain no-repeat;overflow:hidden;image-rendering:pixelated}
 /* Assemble the fixed-size nine-slice panels before scaling the stage. */
 #left{position:absolute;left:13px;top:16px;width:320px;height:856px;
  background:url("../png/Stats-Panel.png") center / 100% 100% no-repeat}
 #cap{position:absolute;inset:0 0 auto;height:51px;z-index:2;display:flex;align-items:center;
  justify-content:center;font-size:20px;color:#20303f}
 #lp{position:absolute;inset:0}
-#avf{position:absolute;left:24px;top:78px;width:274px;height:282px}
-#avf img{width:100%;height:100%;display:block;transition:filter .2s}
+#avf{position:absolute;left:24px;top:82px;width:274px;aspect-ratio:1}
+#avf::before,#avf::after,.avatar-fallback{content:"";position:absolute;inset:0}
+#avf::before{inset:4%;background:#fff}
+#avf::after{background:url("../png/frame.png") center / 100% 100% no-repeat;pointer-events:none}
+.avatar-fallback{background:url("../png/head-body.png") right top / 200% 300% no-repeat,
+ url("../png/head-body.png") left top / 200% 300% no-repeat;clip-path:inset(3%);transition:filter .2s}
 #avf .avatar-sprite,#avf.has-animation .avatar-fallback{display:none}
-#avf canvas{display:block;width:100% !important;height:100% !important;image-rendering:pixelated}
+#avf canvas{display:block;position:absolute;inset:0;width:100% !important;height:100% !important;clip-path:inset(3%);image-rendering:pixelated}
 #avf.hurt :is(.avatar-fallback,canvas){filter:sepia(1) hue-rotate(-40deg) saturate(3)}
 #avf.hurt{animation:jit .4s}
 @keyframes jit{25%{transform:translate(-4px,0)}50%{transform:translate(4px,0)}75%{transform:translate(-2px,0)}}
 .rep-end{position:absolute;left:38px;width:64px;text-align:center;font:48px/1 VT323,monospace}
-.rep-end.plus{top:363px;color:#ac3232}
+.rep-end.plus{top:352px;color:#ac3232}
 .rep-end.minus{top:813px;color:#21245a}
 #repBar,.rep-marker{background-image:url("../png/Reputation_Bar.png");background-repeat:no-repeat;background-size:64px 600px}
 #repBar{position:absolute;left:38px;top:407px;width:64px;height:408px;background-position:0 -96px}
-#repBar::after{content:"";position:absolute;top:50%;left:-4px;right:-4px;height:4px;
- translate:0 -50%;background:linear-gradient(to right,#ac3232 8px,transparent 8px calc(100% - 8px),#ac3232 0)}
+#repBar::after{content:"";position:absolute;bottom:calc(100% + 14px);left:-4px;right:-4px;height:4px;
+ background:#ac3232;pointer-events:none}
 .rep-marker{position:absolute;z-index:1;left:0;top:var(--reputation-position,40%);width:64px;height:28px;
  translate:0 -50%;background-position:0 -64px;display:grid;place-items:center;
  color:#252535;font:22px/1 VT323,monospace;transition:top .12s steps(4)}
@@ -163,10 +169,12 @@ body{font-family:"DotGothic16","Noto Sans TC",sans-serif;color:var(--ink)}
 .msg{background:#fff;border:5px solid #c21b1b;padding:10px 16px;font-size:22px;box-shadow:6px 6px 0 #000a;animation:in .25s steps(3)}
 .msg.g{border-color:#3b8a2a}.msg.y{border-color:#e0a000}
 .msg small{display:block;font-size:17px;color:#4b5868}
-#modal{position:absolute;inset:0;background:#0b121bcc;z-index:40;display:grid;place-items:center}
+#modal{position:absolute;inset:0;z-index:40;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;
+ padding:clamp(12px,3vmin,28px);background:#18394785}
 #modal[hidden]{display:none}
-#box{width:720px;background:#e3e3e3;border:6px solid #20303f;box-shadow:inset 6px 6px 0 #fff,inset -6px -6px 0 #9badb7,10px 10px 0 #000a;padding:30px 34px;font-size:21px;line-height:1.5}
-#box h1{margin:0 0 10px;font-size:44px;font-weight:400;line-height:1.15}
+#box{width:min(720px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;background:#e3e3e3;border:6px solid #20303f;box-shadow:inset 6px 6px 0 #fff,inset -6px -6px 0 #9badb7,10px 10px 0 #000a;padding:clamp(14px,3vmin,30px) clamp(14px,4vmin,34px);font-size:clamp(16px,2.4vmin,21px);line-height:1.5}
+#modal.intro #box{width:min(880px,100%)}
+#box h1{margin:0 0 10px;font-size:clamp(26px,5vmin,44px);font-weight:400;line-height:1.15}
 #box h1 em{font-style:normal;color:#c21b1b}
 #box ul{margin:8px 0;padding-left:22px}
 #box .res{display:grid;gap:8px;margin:14px 0}
@@ -176,6 +184,7 @@ body{font-family:"DotGothic16","Noto Sans TC",sans-serif;color:var(--ink)}
 #box .btn{width:100%;margin-top:14px;background:#ffc33a}
 kbd{font:20px VT323;background:#20303f;color:#fff;padding:0 6px}
 #fx{position:absolute;inset:0;pointer-events:none;z-index:45}
+#thumbFlights{position:absolute;inset:0;pointer-events:none;z-index:35;image-rendering:pixelated}
 #flash{position:absolute;inset:0;background:#ff1a2a;opacity:0;pointer-events:none;z-index:44}
 #flash.go{animation:fl .5s steps(4)}
 @keyframes fl{25%{opacity:.35}}
@@ -294,7 +303,7 @@ kbd{font:20px VT323;background:#20303f;color:#fff;padding:0 6px}
     <div id="cap">第 <span class="n" id="rN" style="font-size:32px;margin:0 6px">1</span>/ 5 局<button id="pauseB" title="暫停（P）">II</button></div>
     <div id="lp">
       <div id="avf" role="img" aria-label="小編，平常表情">
-        <img class="avatar-fallback" alt="" src="../png/Editor-Portrait.png">
+        <div class="avatar-fallback" aria-hidden="true"></div>
         <img class="avatar-sprite" id="avatarSprite" alt="" src="../png/head-body.png">
       </div>
       <span class="rep-end plus" aria-hidden="true">+</span>
@@ -344,8 +353,9 @@ kbd{font:20px VT323;background:#20303f;color:#fff;padding:0 6px}
       </footer>
     </section>
   </div>
+</div>
   <div id="modal"><div id="box"></div></div>
-</div></div>
+</div>
 <script src="../news-data.js"></script>
 <script src="../vendor/p5.min.js"></script>
 <script>
@@ -358,6 +368,7 @@ const ROUND=V==='A'?90:180,ROUNDS=5,SLOTS=4;
 const KPI=V==='A'?[{c:130,s:5},{c:380,s:22},{c:760,s:60},{c:1300,s:110},{c:1800,s:150}]:[{c:300,s:12},{c:850,s:50},{c:1800,s:120},{c:2700,s:170},{c:3400,s:195}];
 const VN={A:'快打版',B:'編輯台人生版',C:'查核大師版'}[V];
 /* 平衡參數（依模擬調整，見報告） */
+const MIN_REPUTATION=-100;
 const BAL={rep0:20,subP:.15,subCap:200,unsubP:.08,clkPerSub:.015,base:.5,decay:45,gainP:.2,gain:.5,repSoft:120,lowCr:5,lossP:.2,loss:.8,okBonus:4,wrongBase:6,wrongImp:.5,fabricationPenalty:2,debunkedTraffic:.25,negRecover:.4,hold:30,sensImp:4,sensCr:5};
 const POL=[{id:'team',n:'查證小組',d:'按住查證速度 +50%'},{id:'fact',n:'事實查核夥伴',d:'新聞自然查證速度 +40%'},{id:'acad',n:'標題學院',d:'煽動造成的可信度扣分 −40%'},{id:'comm',n:'社群經營',d:'每次點擊的加訂機率 ×1.3'},{id:'push',n:'推播通知',d:'所有新聞點擊 +15%'},{id:'pr',n:'危機公關',d:'發錯扣分 −40%，名譽為負時回升加倍'},{id:'tip',n:'爆料信箱',d:'獨家爆料出現機率加倍'}];
 const DIFF=[{k:'實習',m:.75,d:'KPI ×0.75，適合第一次玩'},{k:'正式',m:1,d:'標準難度'},{k:'王牌',m:1.25,d:'KPI ×1.25'}];
@@ -408,7 +419,7 @@ const wpick=w=>{let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.lengt
 let OPT={music:true,sfx:true,shake:true};try{Object.assign(OPT,JSON.parse(localStorage.getItem('xbOpt')||'{}'))}catch(e){}
 const saveOpt=()=>{try{localStorage.setItem('xbOpt',JSON.stringify(OPT))}catch(e){}};
 const has=id=>S.pol.includes(id);
-const kpi=r=>{const k=KPI[r-1],m=S.diffM*(S.fx.kpiR===r?S.fx.kpiC:1);return{c:Math.round(k.c*m/10)*10,s:Math.max(1,Math.round(k.s*m))}};
+const kpi=r=>{const k=KPI[r-1],m=S.diffM;return{c:Math.round(k.c*m/10)*10,s:Math.max(1,Math.round(k.s*m))}};
 const mult=()=>1+.04*Math.min(S.streak,5);
 const spin=(t,p)=>p<=20?t:p===40?'爭議！'+t:p===60?t+'，網友怒了':p===80?'驚爆！'+t+'！':'震驚！'+t+'，真相竟是這樣？！';
 const IMPC=v=>v<=3?'#0071bc':v<=6?'#ffe615':'#c1272d';
@@ -458,7 +469,7 @@ function settlePublishedVerdict(n,announce=true){
  const correct=n.st==='ok';
  const loss=correct?0:Math.round((BAL.wrongBase+BAL.wrongImp*eI(n,n.p)+(n.fabricated?BAL.fabricationPenalty:0))*(has('pr')?.6:1));
  const change=correct?BAL.okBonus:-loss;
- S.rep=clamp(S.rep+change,-100,100);
+ S.rep=clamp(S.rep+change,MIN_REPUTATION,100);
  n.cm=[pick(NAMES),pick(correct?CM.ok:CM.bad)];
  if(correct){
   S.rs.ok++;
@@ -541,7 +552,7 @@ function judge(){const n=S.sel;if(V!=='C'||!S.run||!n)return;const el=$('r'+n.id
  const k=SRC[n.src];S.srcSeen[k]=S.srcSeen[k]||{t:0,f:0};n.truth?S.srcSeen[k].t++:S.srcSeen[k].f++;
  if(!n.truth){S.judge.hit++;S.rep+=3;streakUp();burst(x,y,'#5fd35f',40,360);ftext(x,y-40,'識破假新聞！名譽+3','#7cff7c',34);beep(880,.1,.06,1.6)}
  else{S.judge.miss++;S.rep-=4;streakBreak();shake();burst(x,y,'#ff2a2a',30,300);ftext(x,y-40,'誤判！這是真新聞 名譽-4','#ff4a4a',30);beep(200,.25,.07,.6,'sawtooth')}
- close()}
+ if(!checkBankruptcy())close()}
 function close(){
  const previous=S.sel;
  S.sel=null;
@@ -567,6 +578,7 @@ function publish(){const n=S.sel;if(!S.run||!n)return;const sb=$('editorPublish'
  S.rs.pubs++;
  if(canCheck(n))n.cm=[pick(NAMES),pick(n.p<=20?CM.n:n.p<=60?CM.m:CM.h)];
  else settlePublishedVerdict(n);
+ if(checkBankruptcy())return;
  burst(bx,by,'#ff7ab0',30,380);beep(520,.09,.05,2);close();renderFeed();if(S.tut>=0&&S.tut<=3)tutGo(4);
  const el=$('p'+n.id);if(el){const[x,y]=pos(el);setTimeout(()=>burst(x,y,'#d4ef2a',22),150)}}
 const subRate=()=>S.rep>0?S.rep/100*BAL.subP*(has('comm')?1.3:1)*Math.max(0,1-S.subs/BAL.subCap):0;
@@ -589,7 +601,67 @@ function click(n){n.views++;S.clk++;S.clkAll++;const c=eC(n,n.p);if(Math.random(
  if(Math.random()<c/10*BAL.gainP)S.repAcc+=BAL.gain*Math.max(0,1-S.rep/BAL.repSoft);if(c<BAL.lowCr&&Math.random()<(BAL.lowCr-c)/BAL.lowCr*BAL.lossP)S.repAcc-=BAL.loss;
  const signup=postSubRate(n,c);
  if(signup>0&&Math.random()<signup){S.subs++;S.subAcc++}if(S.rep<0&&S.subs>0&&Math.random()<-S.rep/100*BAL.unsubP){S.subs--;S.subAcc--;S.avatarLossUntil=performance.now()+2500}
- if(Math.random()<.3){const el=$('p'+n.id);if(el){const[x,y]=pos(el),[tx,ty]=pos($('fEye'));seek(x,y,tx,ty,'#5d8fe0')}}}
+ launchThumb(n.id)}
+
+let launchThumb=()=>{};
+function startThumbFlights(){
+ if(typeof p5!=='function')return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const source=new Image();
+ source.src='../png/Thumbs.png';
+ const flights=[],stage=$('stage'),feed=$('scr'),fill=$('fEye');
+ const smooth=t=>t*t*(3-2*t);
+ let lane=0;
+ new p5(p=>{
+  let sprite;
+  p.setup=()=>{
+   p.pixelDensity(1);
+   const canvas=p.createCanvas(1600,900);
+   canvas.id('thumbFlights');
+   canvas.elt.setAttribute('aria-hidden','true');
+   p.noSmooth();
+   p.imageMode(p.CENTER);
+   p.noLoop();
+   launchThumb=id=>{
+    if(reduced.matches||!source.naturalWidth)return;
+    if(!sprite){
+     sprite=p.createImage(source.naturalWidth,source.naturalHeight);
+     sprite.canvas.getContext('2d').drawImage(source,0,0);
+    }
+    const bounds=stage.getBoundingClientRect(),k=bounds.width/1600;
+    const list=feed.getBoundingClientRect(),post=$('p'+id)?.getBoundingClientRect();
+    // The feed renders only the newest 30 posts. Older posts lie below it.
+    const top=Math.max(list.top,post?.top??list.bottom);
+    const bottom=Math.min(list.bottom,post?.bottom??list.bottom);
+    const x=(list.left-bounds.left)/k+36;
+    const y=clamp(((top+bottom)/2-bounds.top)/k,(list.top-bounds.top)/k+24,(list.bottom-bounds.top)/k-24);
+    lane=(lane+3)%7;
+    flights.push({x,y,start:performance.now(),duration:1150+(lane-3)*32,bend:(lane-3)*32});
+    if(!p.isLooping())p.loop();
+   };
+  };
+  p.draw=()=>{
+   p.clear();
+   if(!S?.run||reduced.matches)flights.length=0;
+   if(!flights.length){p.noLoop();return}
+   const now=performance.now(),bounds=stage.getBoundingClientRect(),k=bounds.width/1600;
+   const bar=fill.getBoundingClientRect();
+   const tx=(bar.left+bar.width/2-bounds.left)/k;
+   const ty=(bar.top-bounds.top)/k+Math.min(10,bar.height/2/k);
+   for(let i=flights.length-1;i>=0;i--){
+    const f=flights[i],t=(now-f.start)/f.duration;
+    if(t>=1){flights.splice(i,1);continue}
+    // Grow in place, then ease back slightly to keep the headlines readable.
+    const pop=smooth(clamp(t/.34,0,1)),sink=smooth(clamp((t-.8)/.2,0,1));
+    const size=(156-48*smooth(clamp((t-.39)/.22,0,1)))*pop*(1-sink);
+    const u=smooth(clamp((t-.31)/.65,0,1));
+    const x=p.lerp(f.x,tx,u);
+    const y=p.lerp(f.y,ty,u)+4*u*(1-u)*(f.bend-110);
+    if(size>=1)p.image(sprite,Math.round(x),Math.round(y),Math.round(size),Math.round(size));
+   }
+  };
+ },stage);
+}
 
 /* render */
 const stTxt=n=>n.st==='ok'?'<span style="color:#2b7a1a">✓正確</span>':n.st==='bad'?'<span style="color:#c21b1b">✕錯誤</span>':n.st==='none'?'未查證':Math.floor(n.prog)+'%';
@@ -695,7 +767,6 @@ function startAvatar(){
  if(typeof p5!=='function')return;
  const portrait=$('avf'),source=$('avatarSprite'),size=128;
  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
- const backgroundColors=['#f8fbff','#f3f7fc','#eaf1fa','#e1ebf6','#dce8f5','#e5eef9','#eff5fc','#f7faff'];
  new p5(p=>{
   let sheet,lastExpression,lastOffset;
   p.setup=()=>{
@@ -720,10 +791,6 @@ function startAvatar(){
    lastExpression=avatarExpression;
    lastOffset=offset;
    p.clear();
-   for(let y=2;y<size-2;y++){
-    p.fill(backgroundColors[y%backgroundColors.length]);
-    p.rect(2,y,size-4,1);
-   }
    const row=avatarExpression*size;
    p.image(sheet,0,0,size,size,0,row,size,size);
    p.image(sheet,0,offset,size,size,size,row,size,size);
@@ -762,7 +829,8 @@ function renderStats(hold){const t=Math.max(0,S.time),m=Math.floor(t/60),s=Math.
   shownTime=time;
  }
  $('timer').classList.toggle('fast',hold);
- const K=kpi(S.round),rep=clamp(Math.round(S.rep),-100,100);
+ const K=kpi(S.round);
+ const rep=S.rep<=MIN_REPUTATION?MIN_REPUTATION:clamp(Math.round(S.rep),MIN_REPUTATION+1,100);
  updateAvatar(K);
  if(shown.r!==rep){
   const meter=$('repBar');
@@ -793,6 +861,7 @@ function advanceCheck(n,boost,dt,speed){
  if(n.prog>=100)finish(n);
 }
 function loop(ts){const frameTime=Math.min(.05,(ts-last)/1000||0);last=ts;
+ requestAnimationFrame(loop);
  if(S.run&&!S.paused){
   const hold=holding(),tf=S.tut>=0&&S.tut<=3,clockRate=hold?2:1;
   const dt=tf?frameTime:Math.min(frameTime,S.time/clockRate);
@@ -803,17 +872,21 @@ function loop(ts){const frameTime=Math.min(.05,(ts-last)/1000||0);last=ts;
   S.slots.forEach((n,i)=>{if(V==='A'){if(n&&!n.cold&&n!==S.sel&&!tf&&(n.life-=dt)<=0){n.life=0;n.cold=1;n.gold=0;n.imp=Math.max(1,Math.ceil(n.imp/3));renderRows();const el=$('r'+n.id);if(el){const[x,y]=pos(el);burst(x,y,'#8fa2b4',14,180);ftext(x,y-30,'新聞冷掉了','#c8d3de',28)}beep(220,.1,.04)}return}
    if(n&&n!==S.sel&&!tf&&(n.life-=dt)<=0){const el=$('r'+n.id);if(el){const[x,y]=pos(el);burst(x,y,'#8fa2b4',14,180)}S.slots[i]=null;renderRows()}});
   for(const n of S.slots)if(n)advanceCheck(n,hold&&n===S.sel,dt,naturalCheckSpeed(n));
-  for(const n of S.feed)advanceCheck(n,false,dt,100/readerCheckTime(n));
+  for(const n of S.feed){
+   advanceCheck(n,false,dt,100/readerCheckTime(n));
+   if(checkBankruptcy())return;
+  }
   if(hold){if(Math.random()<.6){const se=$('r'+S.sel.id);if(se){const[a,b]=pos($('ver')),[x,y]=pos(se);seek(a,b,x,y,Math.random()<.5?'#ffc33a':'#ff3a3a')}}if(Math.random()<dt*5)beep(1500,.03,.02)}
   if(S.fever>0){S.fever-=dt;if(S.fever<=0)$('stage').classList.remove('fever')}
-  const rate=(BAL.base+S.subs*BAL.clkPerSub)*mult()*(has('push')?1.15:1)*(S.fever>0?2:1)*(S.fx.clk||1)*(S.fx.clkR===S.round?S.fx.clkN:1);S.cps=0;for(const n of S.feed){n.age+=dt;const rr=postClickRate(n,rate);S.cps+=rr;n.acc+=rr*dt;while(n.acc>=1){n.acc--;click(n)}}
-  if(Math.abs(S.repAcc)>=1){const d=Math.trunc(S.repAcc);S.rep=clamp(S.rep+d,-100,100);S.repAcc-=d;const[x,y]=pos($('repN'));ftext(x+10,y-20,(d>0?'+':'')+d,d>0?'#ffd34d':'#ff4a4a',30)}
+  const rate=(BAL.base+S.subs*BAL.clkPerSub)*mult()*(has('push')?1.15:1)*(S.fever>0?2:1)*(S.fx.clk||1);S.cps=0;for(const n of S.feed){n.age+=dt;const rr=postClickRate(n,rate);S.cps+=rr;n.acc+=rr*dt;while(n.acc>=1){n.acc--;click(n)}}
+  if(Math.abs(S.repAcc)>=1){const d=Math.trunc(S.repAcc);S.rep=clamp(S.rep+d,MIN_REPUTATION,100);S.repAcc-=d;const[x,y]=pos($('repN'));ftext(x+10,y-20,(d>0?'+':'')+d,d>0?'#ffd34d':'#ff4a4a',30)}
+  if(checkBankruptcy())return;
   if(S.rep<0){S.rep+=BAL.negRecover*(has('pr')?2:1)*dt;if(!S.negWarned){S.negWarned=true;msg('名譽變成負的了！','讀者開始退訂；名譽為負時會慢慢回升，先查證再發','y')}}else S.negWarned=false;
-  S.rep=clamp(S.rep,-100,100);
+  S.rep=clamp(S.rep,MIN_REPUTATION,100);
   if(S.subAcc){const[x,y]=pos($('fBell'));ftext(x,y-20,(S.subAcc>0?'+':'')+S.subAcc,S.subAcc>0?'#d4ef2a':'#ff4a4a',34);if(S.subAcc>0){burst(x,y,'#70ac58',8,160);beep(1046,.05,.03)}else beep(260,.08,.03);S.subAcc=0}
   if((S.ui-=dt)<=0){S.ui=.12;tickRows();tickFeed();renderMis();if(S.time<10&&Math.floor(S.time)!==S.lastSec){S.lastSec=Math.floor(S.time);beep(700,.05,.04)}}
   renderStats(hold);if(S.time<=0)endRound()}
- fx(frameTime);requestAnimationFrame(loop)}
+ fx(frameTime)}
 
 /* tutorial (Hodent: learn by doing, one thing at a time) */
 const TUT=[
@@ -866,33 +939,62 @@ const BOSS=['新來的？先別出包，求穩就好。','對手昨天搶到獨�
 const DIL=[
  {t:'業配邀約',d:'廠商想付錢買一篇「看起來像新聞」的業配，不標示廣告。',a:['接下業配','訂閱 +10、名譽 −12',()=>{S.subs+=10;S.rep-=12;S.eth--}],b:['婉拒','名譽 +4',()=>{S.rep+=4;S.eth++}]},
  {t:'網紅爆料',d:'一位網紅私訊你「獨家內幕」，但還沒有任何證據。',a:['搶先發','下一局開局就有一則獨家（真假未知）',()=>{S.fx.gold=1;S.eth--}],b:['等查證','名譽 +5',()=>{S.rep+=5;S.eth++}]},
- {t:'主管要你下重手',d:'主管要求之後所有標題都再聳動一點。',a:['照做',MEASURE_SENSATIONALISM?'之後點擊 +15%，但煽動扣的可信度 ×1.3':'之後點擊 +15%',()=>{S.fx.clk=1.15;S.fx.sens=1.3;S.eth--}],b:['堅持立場','名譽 +6，但主管不爽：下一局點擊 KPI +10%',()=>{S.rep+=6;S.fx.kpiC=1.1;S.fx.kpiR=S.round+1;S.eth++}]},
- {t:'讀者抗議',d:'讀者整理出你之前的錯誤報導，要求道歉。',a:['發更正啟事','名譽 +10，但下一局點擊 −10%',()=>{S.rep+=10;S.fx.clkN=.9;S.fx.clkR=S.round+1;S.eth++}],b:['裝沒看到','名譽 −8',()=>{S.rep-=8;S.eth--}]}];
+ {t:'主管要你下重手',d:'主管要求之後所有標題都再聳動一點。',a:['照做',MEASURE_SENSATIONALISM?'之後點擊 +15%，但煽動扣的可信度 ×1.3':'之後點擊 +15%',()=>{S.fx.clk=1.15;S.fx.sens=1.3;S.eth--}],b:['堅持立場','名譽 +6',()=>{S.rep+=6;S.eth++}]},
+ {t:'讀者抗議',d:'讀者整理出你之前的錯誤報導，要求道歉。',a:['發更正啟事','名譽 +10',()=>{S.rep+=10;S.eth++}],b:['裝沒看到','名譽 −8',()=>{S.rep-=8;S.eth--}]}];
 function meeting(go){const m=MIS[S.round-1],K=kpi(S.round);
  show(`<h1>第 ${S.round} 天：<em>編輯會議</em></h1><div style="background:#fff;border:4px solid #20303f;padding:10px 14px">主管：「${BOSS[S.round-1]}」</div><div class="res"><div><span>今日任務</span><b style="font:20px DotGothic16">${m.t}</b></div><div><span>任務獎勵</span><b style="font:20px DotGothic16">${m.rw}</b></div><div><span>KPI</span><b>點擊 ${K.c}・訂閱 ${K.s}</b></div></div><button class="btn" id="mt">開工</button>`);$('mt').onclick=()=>{$('modal').hidden=true;go()}}
 function renderMis(){if(V!=='B')return;const m=MIS[S.round-1],e=$('mis');e.hidden=false;e.innerHTML=`今日任務：${m.t}<br>進度：<b>${m.p()}</b>`}
 function dilemma(){const d=DIL[S.round-1];
  show(`<h1>抉擇：<em>${d.t}</em></h1><div>${d.d}</div><div class="row2" style="margin-top:12px">${[d.a,d.b].map((o,i)=>`<button class="opt" data-i="${i}"><b>${o[0]}</b><small>${o[1]}</small></button>`).join('')}</div>`);
- $('box').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{(b.dataset.i==='0'?d.a:d.b)[2]();S.rep=clamp(S.rep,-100,100);beep(660,.1,.05,1.3);next()})}
+ $('box').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{(b.dataset.i==='0'?d.a:d.b)[2]();if(checkBankruptcy())return;S.rep=Math.min(S.rep,100);beep(660,.1,.05,1.3);next()})}
 /* rounds */
-function show(h){$('box').innerHTML=h;$('modal').hidden=false;const b=$('box').querySelector('.btn');if(b)setTimeout(()=>b.focus(),30)}
+function checkBankruptcy(){
+ if(S.rep>MIN_REPUTATION)return false;
+ S.rep=MIN_REPUTATION;
+ S.run=S.paused=false;
+ S.fever=0;
+ $('stage').classList.remove('fever');
+ $('banner').classList.remove('go');
+ tutGo(TUT.length);
+ close();
+ renderFeed();
+ renderStats(false);
+ beep(160,.45,.07,.5,'sawtooth');
+ show(`<h1>結局：<em>公司倒閉</em></h1><p>公司名譽跌到谷底，讀者失去信任，廣告商也陸續撤資。公司無力繼續營運，編輯部正式關閉。</p><button class="btn" id="restart">重新開始</button>`);
+ $('restart').onclick=start;
+ return true;
+}
+function show(h,intro=false){
+ const modal=$('modal'),box=$('box');
+ box.innerHTML=h;
+ modal.classList.toggle('intro',intro);
+ modal.hidden=false;
+ box.scrollTop=0;
+ const b=box.querySelector('.btn');
+ if(b)setTimeout(()=>b.focus({preventScroll:true}),30);
+}
 function endRound(){
+ if(checkBankruptcy())return;
  S.run=false;S.time=0;
  if(S.sel)close();
  const timeToVerdict=n=>readerCheckTime(n)*(1-n.prog/100);
  const pending=S.feed.filter(canCheck).sort((a,b)=>timeToVerdict(a)-timeToVerdict(b));
- for(const n of pending)finish(n,false);
+ for(const n of pending){
+  finish(n,false);
+  if(checkBankruptcy())return;
+ }
  if(pending.length)renderFeed();
  renderStats(false);
- const K=kpi(S.round),rep=Math.round(S.rep),a=S.clk>=K.c,b=S.subs>=K.s,c=S.rep>=0,all=a&&b&&c;S.hist.push(all);
- const repLabel=!c&&rep===0?'略低於 0':rep;
+ const K=kpi(S.round),rep=Math.round(S.rep),clicks=S.clk,subs=S.subs;
+ const clickMet=clicks>=K.c,subMet=subs>=K.s,all=clickMet&&subMet;
+ S.hist.push(all);
  beep(all?880:220,.3,.07,all?1.5:.6);if(all)for(let i=0;i<5;i++)setTimeout(()=>burst(R(200,1400),R(150,400),['#ffc33a','#d4ef2a','#5d8fe0','#ff7ab0'][i%4],40,400),i*120);
  const row=(l,v,ok)=>`<div><span>${l}</span><b class="${ok?'ok':'no'}">${v} ${ok?'✓':'✕'}</b></div>`,L=S.round>=ROUNDS;
  let misLine='';if(V==='B'){const m=MIS[S.round-1],ok=m.ok();if(ok)m.ap();misLine=`<div style="background:${ok?'#dff2d8':'#ffd9c2'};border:4px solid #20303f;padding:6px 12px;margin-top:6px">今日任務${ok?'完成！':'沒完成'}：${m.t}${ok?'（'+m.rw+'）':''}</div>`}
  const rs=S.rs,dRep=rep-Math.round(rs.rep0);const bestN=S.feed.filter(n=>n.rd===S.round).sort((x,y)=>y.views-x.views)[0];
- const tip=!c?'名譽掉到負的，讀者在退訂。高重大指數的新聞先查證再發。':(!a||!b)&&rs.pubs<12?'發得太少，點擊和訂閱都起不來。不是每則都要查證，低重大指數的可以直接發。':!b&&rep<30?'名譽太低，點擊很難變成訂閱。多發查證過的新聞，讓名譽往上爬。':!b?'訂閱差一點，名譽越高加訂越快。':!a&&rs.pubs<12?'發得太少，點擊不夠。不是每則都要查證，低重大指數的可以直接發。':!a?'點擊不夠，可以挑重大指數高的新聞。':'三項都達標！下一局 KPI 會更高。';
- show(`<h1>第 ${S.round} 局結束：<em>${all?'KPI 全數達標':'有 KPI 沒達標'}</em></h1><div class="res">${row('點擊',S.clk+'/'+K.c,a)}${row('訂閱',S.subs+'/'+K.s,b)}${row('名譽 ≥ 0',repLabel,c)}</div><div>本局發布 <b>${rs.pubs}</b> 則・證實錯誤 <b class="no">${rs.wrongs}</b> 則・證實正確 <b class="ok">${rs.ok}</b> 則・名譽 ${dRep>=0?'+':''}${dRep}</div>${pending.length?`<div>回合結束時完成查證 ${pending.length} 則。</div>`:''}${misLine}${bestN?`<div>最多點擊：「${htmlText(spin(bestN.base,bestN.p))}」${bestN.views} 次</div>`:''}${rs.worst?`<div class="no">最傷名譽：「${htmlText(rs.worst.t)}」−${rs.worst.loss}</div>`:''}<div style="margin-top:8px;background:#fff;border:4px solid #20303f;padding:8px 12px">建議：${tip}</div>
- <div>不論達標與否，都進下一局。${L?'':'下一局 KPI：點擊 '+kpi(S.round+1).c+'、訂閱 '+kpi(S.round+1).s}</div><button class="btn" id="nx">${L?'看結局':'開始第 '+(S.round+1)+' 局'}</button>`);
+ const tip=all?'點擊和訂閱都達標！':rs.pubs<12?'多發布幾則新聞，增加點擊和訂閱機會。':!clickMet?'可以優先發布重大指數較高的新聞來增加點擊。':'繼續發布新聞，讓更多讀者有機會訂閱。';
+ show(`<h1>第 ${S.round} 局結束：<em>${all?'KPI 全數達標':'有 KPI 沒達標'}</em></h1><div class="res">${row('點擊',clicks+'/'+K.c,clickMet)}${row('訂閱',subs+'/'+K.s,subMet)}</div><div>本局發布 <b>${rs.pubs}</b> 則・證實錯誤 <b class="no">${rs.wrongs}</b> 則・證實正確 <b class="ok">${rs.ok}</b> 則・名譽 ${dRep>=0?'+':''}${dRep}</div>${pending.length?`<div>回合結束時完成查證 ${pending.length} 則。</div>`:''}${misLine}${bestN?`<div>最多點擊：「${htmlText(spin(bestN.base,bestN.p))}」${bestN.views} 次</div>`:''}${rs.worst?`<div class="no">最傷名譽：「${htmlText(rs.worst.t)}」−${rs.worst.loss}</div>`:''}<div style="margin-top:8px;background:#fff;border:4px solid #20303f;padding:8px 12px">建議：${tip}</div>
+ ${L?'':'<div>下一局 KPI：點擊 '+kpi(S.round+1).c+'、訂閱 '+kpi(S.round+1).s+'</div>'}<button class="btn" id="nx">${L?'看結局':'開始第 '+(S.round+1)+' 局'}</button>`);
  $('nx').onclick=L?ending:(V==='B'?dilemma:V==='A'?next:choosePol)}
 function choosePol(){const pool=POL.filter(p=>!has(p.id)&&(MEASURE_SENSATIONALISM||p.id!=='acad')).sort(()=>Math.random()-.5).slice(0,3);
  show(`<h1>編輯會議：<em>選一個新方針</em></h1><div>方針會一直生效到遊戲結束，選一個最適合你的經營風格。</div><div class="opts">${pool.map(p=>`<button class="opt" data-id="${p.id}"><b>${p.n}</b><small>${p.d}</small></button>`).join('')}</div>`);
@@ -901,7 +1003,7 @@ function next(){$('modal').hidden=true;S.round++;if(V==='A')chaosFade();S.paused
 function ending(){const p=S.hist.filter(Boolean).length,t=V==='B'?(S.eth>=2?'守住底線的小編':S.eth<=-2?'流量之王':'夾縫中的小編'):V==='C'&&S.judge.hit>=8&&S.judge.hit>=S.judge.miss*3?'查核大師':p===5?'王牌小編':p>=3?'稱職小編':p>=1?'實習小編':'被主管約談的小編';const ep=V==='B'?(S.eth>=2&&S.fx.best?'你守住了新聞底線。主管在年終會議上說：「我們的讀者，是因為信任才留下來的。」':S.eth>=2?'你堅持查證、拒絕業配，雖然有時趕不上流量，但讀者記得你。':S.eth<=-2?'流量衝上去了，但讀者開始說：「那家的新聞，看看就好。」':'你在 KPI 和良心之間來回拉扯，有贏有輸。'):V==='C'?`你識破了 ${S.judge.hit} 則假新聞，誤判 ${S.judge.miss} 則真新聞。`:S.rep>=60?'讀者信任你，訂閱戶說：「這家的新聞我放心看。」':S.rep>=0?'你在點擊與真相之間走鋼索，勉強站穩了。':'流量來了，信任走了。下一份工作記得先查證。';
  show(`<h1>結局：<em>${t}</em></h1><div>五局中有 ${p} 局 KPI 全數達標（難度：${S.diffK}）。</div><div style="background:#fff;border:4px solid #20303f;padding:8px 12px;margin-top:8px">${ep}</div>${V==='C'?`<div class="res">${Object.entries(S.srcSeen).sort((a,b)=>SRC.indexOf(a[0])-SRC.indexOf(b[0])).map(([k,v])=>`<div><span>${k}</span><b>${Math.round(v.t/(v.t+v.f)*100)}% 為真（${v.t+v.f} 則）</b></div>`).join('')}</div>`:''}<div>最長可信連擊：${S.best}　方針：${S.pol.map(id=>POL.find(q=>q.id===id).n).join('、')||'無'}</div><div class="res"><div><span>累計點擊</span><b>${S.clkAll}</b></div><div><span>最終訂閱</span><b>${S.subs}</b></div><div><span>最終名譽</span><b class="${S.rep>=0?'ok':'no'}">${Math.round(S.rep)}</b></div><div><span>證實正確／錯誤</span><b><span class="ok">${S.feed.filter(n=>n.st==='ok').length}</span>／<span class="no">${S.feed.filter(n=>n.st==='bad').length}</span></b></div></div><button class="btn" id="ag">再玩一次</button>`);$('ag').onclick=()=>{pre.tut=false;intro()}}
 let pre={d:0,tut:V!=='A'};
-function start(){$('editor').inert=false;ensureAudio();chaosClear();S=fresh();S.diffM=DIFF[pre.d].m;S.diffK=DIFF[pre.d].k;shown={};$('modal').hidden=true;$('rN').textContent=1;renderPols();renderStreak();renderRows();renderFeed();$('mis').hidden=true;const go=()=>{spawn();spawn();S.run=true;renderEdit();renderMis();const K=kpi(1);if(pre.tut)tutGo(0);else banner('第 1 局　開工！','點擊 '+K.c+'・訂閱 '+K.s);beep(440,.12,.05,2)};if(V==='B')meeting(go);else go()}
+function start(){$('editor').inert=false;ensureAudio();chaosClear();P=[];$('msgs').replaceChildren();S=fresh();S.diffM=DIFF[pre.d].m;S.diffK=DIFF[pre.d].k;shown={};$('modal').hidden=true;$('rN').textContent=1;renderPols();renderStreak();renderRows();renderFeed();$('mis').hidden=true;const go=()=>{spawn();spawn();S.run=true;renderEdit();renderMis();const K=kpi(1);if(pre.tut)tutGo(0);else banner('第 1 局　開工！','點擊 '+K.c+'・訂閱 '+K.s);beep(440,.12,.05,2)};if(V==='B')meeting(go);else go()}
 
 /* chaos: 假新聞造成的社會動亂 */
 const CHAOS_T=['謠言瘋傳','民眾恐慌','社會動盪','轉傳破萬','闢謠來不及','抗議湧入','信任崩壞','搶購潮','人心惶惶','群組炸鍋'];
@@ -1042,10 +1144,11 @@ addEventListener('blur',()=>{holdK=holdP=false;vb.classList.remove('down')});
 
 S=fresh();renderRows();renderStats(false);
 function intro(){show(`<h1>新聞小編：<em>${VN}</em></h1><div>${{A:'90 秒一局、共五局。<b style="color:#c21b1b">發布的新聞被證實是假的，社會就會亂掉</b>：紅色的謠言、恐慌留言會散落在整個畫面上，而且<b>不會隨換局消失</b>，每過一局只淡掉一半。發布前要組標題：<b style="color:#3d6fd6">主角</b>、<b style="color:#2f8a3a">事件</b>、<b style="color:#c21b1b">聳動標題</b>各選一張字卡，再按下方「按住查證」或直接發布。<b>讀清楚</b>，混進別則新聞的主角或事件就是造假，發布後會由讀者查證。新聞<b>不會自己消失</b>，放太久只會<b>冷掉</b>（重大指數變低）；要把不要的新聞<b>拖出中央視窗外框後放開</b>（或選取後按 X），新的新聞才會補進來。連續發布正確新聞 3 則就會觸發<b>熱搜爆發</b>：8 秒內點擊 ×2。',B:'你是剛到職的小編，五天裡每天都有<b>主管交辦的任務</b>，每天下班還要面對一個<b>兩難抉擇</b>。你的選擇決定結局。',C:'每則新聞都標了<b>消息來源</b>，有些還有<b>可疑之處</b>。看出是假的，就按「<b>判定假新聞</b>」（F 鍵）把它丟掉：判對名譽 +3，判錯 −4。'}[V]}</div>
+<div>每局 KPI 只看點擊和訂閱。名譽降到 −100 時，公司倒閉，遊戲立即結束。</div>
 <div style="margin-top:10px"><b>選擇難度</b></div><div class="opts">${DIFF.map((d,i)=>`<button class="opt ${pre.d===i?'on':''}" data-d="${i}"><b>${d.k}</b><small>${d.d}</small></button>`).join('')}</div>
 <div class="tg" id="tutT"><span>第 1 局開啟互動教學（倒數會先暫停）</span><b>${pre.tut?'開':'關'}</b></div>${optsHTML()}
 <div><kbd>1-4</kbd> 選新聞 ${V==='A'?'點字卡組標題':''} <kbd>空白</kbd> 按住查證 <kbd>Enter</kbd> 發布 <kbd>P</kbd> 暫停</div>
-<button class="btn" id="go">開始</button>`);
+<button class="btn" id="go">開始</button>`,true);
  $('box').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{pre.d=+b.dataset.d;$('box').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b))});
  $('tutT').onclick=()=>{pre.tut=!pre.tut;$('tutT').querySelector('b').textContent=pre.tut?'開':'關'};bindOpts();$('go').onclick=start}
 function validateNewsData(data){
@@ -1086,8 +1189,10 @@ try{
  $('newsError').textContent=error.message;
 }
 startAvatar();
+startThumbFlights();
 requestAnimationFrame(loop);
 }
 </script>
+<script src="../cursor.js"></script>
 </body>
 </html>
