@@ -13,7 +13,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#264e64;overflow:hidden;user-select:none}
 body{font-family:"DotGothic16","Noto Sans TC",sans-serif;color:var(--ink)}
-.n{font-family:"VT323",monospace}
+.n{font-family:"VT323",DotGothic16,monospace}
 #wrap{position:fixed;inset:0;overflow:hidden;
  background:linear-gradient(#264e64 0 50%,#7bb1b7 50% 100%)}
 #wrap.sprite-cursor-active,#wrap.sprite-cursor-active *{cursor:none!important}
@@ -41,7 +41,7 @@ body{font-family:"DotGothic16","Noto Sans TC",sans-serif;color:var(--ink)}
 #repBar{position:absolute;left:38px;top:312px;width:64px;height:536px}
 .rep-marker{position:absolute;z-index:1;left:0;top:calc(98px + 404px * var(--reputation-progress,.4));width:64px;height:28px;
  translate:0 -50%;background-position:0 -560px;display:grid;place-items:center;
- color:#252535;font:22px/1 VT323,monospace;transition:top .12s steps(4)}
+ color:#252535;font:22px/1 VT323,DotGothic16,monospace;transition:top .12s steps(4)}
 .tube,.ico,.lamp{position:absolute;background-image:url("../png/Stats-Meters.png");background-repeat:no-repeat}
 .tube{top:372px;width:65px;height:361px}
 .tube:hover,.tube:focus{z-index:7}
@@ -76,7 +76,7 @@ body{font-family:"DotGothic16","Noto Sans TC",sans-serif;color:var(--ink)}
  background-position-x:calc(var(--digit, 10) * -68px)}
 #timer.fast #tm{animation:blink .25s steps(2) infinite}
 @keyframes blink{50%{opacity:.4}}
-#x2{position:absolute;right:-58px;top:44px;font:38px VT323,monospace;background:var(--led);
+#x2{position:absolute;right:-58px;top:44px;font:38px VT323,DotGothic16,monospace;background:var(--led);
  color:#fff;padding:0 7px;border:4px solid #221e32;display:none}
 #timer.fast #x2{display:block}
 
@@ -104,7 +104,7 @@ body{font-family:"DotGothic16","Noto Sans TC",sans-serif;color:var(--ink)}
 .row .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--row-progress);width:0}
 .row .bw b{font-weight:400;font-size:15px;width:66px;flex:none;white-space:nowrap}
 .row .sep{height:90px;background:var(--row-divider)}
-.row .im{font:104px/.8 VT323,monospace;text-align:center;letter-spacing:-5px}
+.row .im{font:104px/.8 VT323,DotGothic16,monospace;text-align:center;letter-spacing:-5px}
 .row .im.two{font-size:70px;letter-spacing:-6px}
 .row .life{position:absolute;left:29px;right:80px;bottom:9px;height:3px}
 .row .life i{display:block;height:100%;background:#a33039;width:0}
@@ -122,14 +122,15 @@ body{font-family:"DotGothic16","Noto Sans TC",sans-serif;color:var(--ink)}
 .editor-header{display:flex;align-items:center;justify-content:space-between;gap:20px;
  padding:0 9px 6px;color:#203641}
 .editor-header h2{margin:0;font-size:30px;font-weight:400}
-#editorClose{width:46px;height:40px;display:grid;place-items:center;padding:0;background:#e4edf0;font:38px/1 VT323,monospace}
+#editorClose{width:46px;height:40px;display:grid;place-items:center;padding:0;background:#e4edf0;font:38px/1 VT323,DotGothic16,monospace}
 #editorBody{overflow:auto;scrollbar-color:#4f6876 #b7cbd2;padding:10px 9px 14px}
 .editor-footer{display:grid;gap:10px;padding:10px 9px 8px}
 .editor-actions{display:flex;align-items:center;justify-content:flex-end;gap:16px}
 .editor-actions .btn{min-width:160px;padding:8px 14px;font-size:26px;line-height:1.15}
-.editor-actions #ver{min-width:244px}
+.editor-actions #ver{min-width:244px;align-self:end}
 #editorHint,#editorCoach{margin:0;color:#482e14;font-size:18px;line-height:1.3}
 #editorHint{margin-right:auto;color:#822d09}
+#editorHint:empty{display:none}
 #editorCoach{padding:6px 12px;background:#f3e5b1;border-left:4px solid #bc8500}
 #editorCoach small{margin-left:12px;font-size:16px}
 #editor button:focus-visible{outline:3px solid #915500;outline-offset:3px}
@@ -152,7 +153,7 @@ body{font-family:"DotGothic16","Noto Sans TC",sans-serif;color:var(--ink)}
 .post.new{animation:in .3s steps(4)}
 .post .face{grid-row:span 2;align-self:center;width:52px;height:52px;background:var(--live-light);display:grid;place-items:center}
 .post .h{font-size:15px;line-height:1.25;max-height:38px;overflow:hidden;color:var(--live-text)}
-.post .m{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;font:18px VT323,monospace;color:var(--live-text);line-height:1;white-space:nowrap}.post .m .vw{margin-left:auto;color:#624e27}
+.post .m{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;font:18px VT323,DotGothic16,monospace;color:var(--live-text);line-height:1;white-space:nowrap}.post .m .vw{margin-left:auto;color:#624e27}
 .post .m b{font-weight:400;font-size:24px}
 .post .st{font:12px DotGothic16,sans-serif;padding:1px 5px;background:#c7c99a}
 .post.bad .st{background:#ac3232;color:#fff}
@@ -163,6 +164,8 @@ body{font-family:"DotGothic16","Noto Sans TC",sans-serif;color:var(--ink)}
 .msg{background:#fff;border:5px solid #c21b1b;padding:10px 16px;font-size:22px;box-shadow:6px 6px 0 #000a;animation:in .25s steps(3)}
 .msg.g{border-color:#3b8a2a}.msg.y{border-color:#e0a000}
 .msg small{display:block;font-size:17px;color:#4b5868}
+#verifyFx{position:absolute;inset:0;z-index:38;pointer-events:none}
+#verifyFx i{position:absolute;display:block;will-change:transform,opacity}
 #modal{position:absolute;inset:0;z-index:40;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;
  padding:clamp(12px,3vmin,28px);background:#18394785}
 #modal[hidden]{display:none}
@@ -173,10 +176,24 @@ body{font-family:"DotGothic16","Noto Sans TC",sans-serif;color:var(--ink)}
 #box ul{margin:8px 0;padding-left:22px}
 #box .res{display:grid;gap:8px;margin:14px 0}
 #box .res div{display:flex;justify-content:space-between;background:#fff;border:4px solid #20303f;padding:6px 14px}
-#box .res b{font:34px VT323;font-weight:400}
+#box .res b{font:34px VT323,DotGothic16;font-weight:400}
 .ok{color:#2b7a1a}.no{color:#c21b1b}
 #box .btn{width:100%;margin-top:14px;background:#ffc33a}
-kbd{font:20px VT323;background:#20303f;color:#fff;padding:0 6px}
+#box:has(.round-summary){width:min(92vw,96vh,940px);padding:0;container-type:inline-size}
+.round-summary{padding:4cqw 3.5cqw 3cqw}
+#box .round-summary h1{font-size:7.1cqw;margin:0 0 5cqw;white-space:nowrap}
+.round-metrics{display:grid;grid-template-columns:47cqw 1fr;row-gap:5cqw;margin:0 0 3cqw 10cqw;
+ font-size:4.4cqw;line-height:1.25}
+.round-metrics dt{white-space:nowrap}
+.round-metrics dt:has(+ dd small){font-size:5cqw}
+.round-metrics dd{margin:1cqw 0 0;font:12cqw/1 VT323,DotGothic16,Arial,sans-serif;white-space:nowrap}
+.round-metrics dd.long{font-size:9cqw;line-height:12cqw}
+.round-metrics small{font-size:6.8cqw;color:var(--ink)}
+.round-tip,#box .round-summary #nx{width:88%;margin-inline:auto;display:block}
+.round-tip{background:#fff;border:4px solid #20303f;padding:1.2cqw 2cqw;font-size:3.5cqw;line-height:1.35}
+.round-tip b{display:block}
+#box .round-summary #nx{margin-top:1.5cqw;font:5cqw/1.25 DotGothic16,sans-serif;padding:1.6cqw 0}
+kbd{font:20px VT323,DotGothic16;background:#20303f;color:#fff;padding:0 6px}
 #fx{position:absolute;inset:0;pointer-events:none;z-index:45}
 #thumbFlights{position:absolute;inset:0;pointer-events:none;z-index:35;image-rendering:pixelated}
 #flash{position:absolute;inset:0;background:#ff1a2a;opacity:0;pointer-events:none;z-index:44}
@@ -199,10 +216,10 @@ kbd{font:20px VT323;background:#20303f;color:#fff;padding:0 6px}
 #pols .pc{background:#e6e9ee;border:3px solid #20303f;padding:1px 8px;font-size:15px;box-shadow:3px 3px 0 #0006}
 #pols .pl{font-size:15px;color:#dfe7ef;width:100%}
 #streak,#chaosN{position:absolute;top:48px;translate:0 -50%;white-space:nowrap}
-#streak{left:1028px;z-index:3;padding:4px 12px;background:#29370f;border:4px solid #141c08;box-shadow:4px 4px 0 #0008;color:#d4ef2a;font-size:15px;line-height:1.2;visibility:hidden;transform-origin:left center}
-#stN{font:40px/1 VT323,monospace}
+#streak{left:1028px;z-index:3;padding:4px 12px;background:#29370f;border:4px solid #141c08;box-shadow:4px 4px 0 #0008;color:#d4ef2a;font-size:15px;line-height:1.2;transform-origin:left center}
+#stN{font:40px/1 VT323,DotGothic16,monospace}
 #stBonus{font-weight:700}
-#streak.on{visibility:visible}
+#streak:not(.on),#chaosN:not(.on){background:#393b3d;border-color:#26282a;color:#c5c7c9}
 #streak.pop2{animation:pp .35s steps(3)}
 .tube.near{animation:meter-near .4s steps(2) infinite}
 @keyframes meter-near{50%{filter:drop-shadow(0 0 4px #ffc33a)}}
@@ -218,7 +235,7 @@ kbd{font:20px VT323;background:#20303f;color:#fff;padding:0 6px}
 #coach.down::after{left:30px;top:100%;border-top-color:#e0a000}
 #coach.left::after{right:100%;top:24px;border-right-color:#e0a000}
 #banner{position:absolute;left:0;right:0;top:330px;text-align:center;z-index:34;pointer-events:none;font-size:64px;color:#fff;text-shadow:5px 5px 0 #20303f,-3px -3px 0 #20303f;opacity:0}
-#banner small{display:block;font:44px VT323,monospace;color:#ffc33a}
+#banner small{display:block;font:44px VT323,DotGothic16,monospace;color:#ffc33a}
 #banner.go{animation:ban 2.2s steps(10) forwards}
 @keyframes ban{10%{opacity:1;transform:scale(1.1)}20%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
 .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
@@ -227,7 +244,7 @@ kbd{font:20px VT323;background:#20303f;color:#fff;padding:0 6px}
 .opt.on{background:#ffc33a}
 .opt:focus-visible{outline:4px solid #e0a000}
 .tg{display:flex;justify-content:space-between;align-items:center;background:#fff;border:4px solid #20303f;padding:6px 14px;margin:6px 0;cursor:pointer}
-.tg b{font:28px VT323,monospace;font-weight:400}
+.tg b{font:28px DotGothic16,sans-serif;font-weight:400}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row.cold{filter:grayscale(.85);opacity:.8}
 .row.cold .im{color:#8a96a3!important}
@@ -245,18 +262,19 @@ kbd{font:20px VT323;background:#20303f;color:#fff;padding:0 6px}
 .ch.head>span{background:#c21b1b;color:#fff;border:4px solid #4a0006;padding:6px 14px;font-size:30px;box-shadow:6px 6px 0 #0008;text-decoration:line-through 3px #ffd0d4}
 .ch.stamp>span{color:#e01020;border:7px solid #e01020;padding:2px 18px;font:900 64px DotGothic16;letter-spacing:4px;background:#ffffffcc;box-shadow:inset 0 0 0 3px #fff}
 .ch.cm>span{background:#fff;color:#a0101a;border:4px solid #c21b1b;padding:6px 12px;font-size:22px;box-shadow:5px 5px 0 #c21b1b88}
-.ch.tag>span{background:#20303f;color:#ff4a5a;border:3px solid #ff4a5a;padding:2px 10px;font:40px VT323,monospace}
+.ch.tag>span{background:#20303f;color:#ff4a5a;border:3px solid #ff4a5a;padding:2px 10px;font:40px VT323,DotGothic16,monospace}
 .ch.crack>span{width:var(--cw);height:8px;background:repeating-linear-gradient(90deg,#c21b1b 0 18px,#0000 18px 24px);box-shadow:0 0 0 2px #4a0006}
-#chaosN{right:1028px;z-index:33;background:#c21b1b;color:#fff;border:4px solid #4a0006;padding:2px 10px;font-size:18px;box-shadow:4px 4px 0 #0008;display:none}
-#chaosN b{font:30px VT323,monospace;font-weight:400;margin-left:6px}
+#chaosN{right:1028px;z-index:33;background:#c21b1b;color:#fff;border:4px solid #4a0006;padding:2px 10px;font-size:18px;box-shadow:4px 4px 0 #0008}
+#chaosN b{font:30px VT323,DotGothic16,monospace;font-weight:400;margin-left:6px}
 .src0{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:22px;color:#354954}
 .hlp{background:#fff4;border:3px solid #537381;padding:15px 18px;font-size:43px;line-height:1.28;
  min-height:100px;margin:10px 0 18px;overflow-wrap:anywhere}
 .hlp.hot{color:#c4101e}.hlp .ph{color:#5f7380;margin:0 4px}
 .cards{display:grid;gap:16px}
 .editor-details{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:17px}
+.editor-draft{padding-top:36px}
 .verify-panel{--verify-icon-size:160px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
- gap:12px;min-height:264px;padding:0 14px 15px 20px;border-left:7px solid #202d33}
+ align-self:start;gap:12px;min-height:264px;padding:0 14px 15px 20px;border-left:7px solid #202d33}
 .verify-title{margin:0;color:#475d65;font-size:30px;line-height:1.15;letter-spacing:2px;font-weight:400}
 .verify-icon{width:var(--verify-icon-size);height:var(--verify-icon-size);flex:none;
  background:url("../png/Verify.png") 0 0 / calc(4 * var(--verify-icon-size)) var(--verify-icon-size) no-repeat}
@@ -283,10 +301,18 @@ kbd{font:20px VT323;background:#20303f;color:#fff;padding:0 6px}
 .gM .wc{font-size:25px;padding-inline:9px}
 .wc:hover{background:#e6f0ff}
 .wc.on{transform:translate(2px,2px);box-shadow:1px 1px 0 #20303f}
-.cbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
-.chip,.cnt2{border:3px solid #20303f;background:#f5f8fa;font:27px/1.25 DotGothic16,sans-serif;padding:4px 11px}
-.ci{background:#ffedb8}.cc{background:#daf0e9}.cs{background:#ffe3ea}
-.cnt2{background:#20303f;color:#ffc33a}.cnt2.ok{color:#b5e85a}
+.draft-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1;align-self:end;
+ gap:8px;font:30px/1.1 DotGothic16,sans-serif}
+.draft-stat{display:grid;grid-template-columns:1.8em minmax(0,1fr);align-items:center;gap:3px 8px;
+ padding:0 7px 3px;border:3px solid #20303f;background:#ffedb8;--fill:#e79716}
+.draft-stat.credibility{background:#daf0e9;--fill:#158876}
+.draft-stat-label{grid-column:1/-1}
+.draft-stat-value{font-variant-numeric:tabular-nums}
+.draft-meter{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));column-gap:5px;
+ height:1lh;padding:5px;background:#20303f}
+.draft-meter i{background:#e4edf0}
+.draft-meter i::before{content:"";display:block;height:100%;background:var(--fill);
+ transform-origin:left;transform:scaleX(var(--fraction,0))}
 .pubbtn.off{filter:grayscale(1);opacity:.55}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -339,6 +365,7 @@ kbd{font:20px VT323;background:#20303f;color:#fff;padding:0 6px}
         <div id="editorCoach" hidden></div>
         <div class="editor-actions">
           <p id="editorHint" role="status"></p>
+          <div id="draftStats" class="draft-stats"></div>
           <button class="btn fakebtn" id="editorJudge" type="button" hidden>判定假新聞</button>
           <button class="btn" id="ver" type="button" disabled>按住查證<small>空白鍵・倒數 ×2</small></button>
           <button class="btn pubbtn" id="editorPublish" type="button">發布</button>
@@ -347,6 +374,7 @@ kbd{font:20px VT323;background:#20303f;color:#fff;padding:0 6px}
     </section>
   </div>
 </div>
+  <div id="verifyFx" aria-hidden="true"></div>
   <div id="modal"><div id="box"></div></div>
 </div>
 <script src="../news-data.js"></script>
@@ -403,7 +431,7 @@ const canCheckDraft=n=>!isFabricated(n)&&canCheck(n);
 const passiveCheckMultiplier=()=>has('fact')?1.4:1;
 const naturalCheckSpeed=n=>n.spd*passiveCheckMultiplier();
 const readerCheckTime=n=>n.readerSeconds/passiveCheckMultiplier();
-const pcnt=n=>['S','P','M'].filter(k=>n.pk[k]!==null).length;
+const readerTimeLeft=n=>readerCheckTime(n)*(1-n.prog/100);
 function head(n,ph){const g=k=>n.pk[k]===null?null:n.deck[n.pk[k]],a=g('S'),b=g('P'),m=g('M'),w=(k,t)=>ph?`<span class="h${k}">${htmlText(t)}</span>`:t;
  return (m&&m.pos==='pre'?w('M',m.t):'')+(a?w('S',a.t):ph?'<span class="ph">［主角］</span>':'')+(b?w('P',b.t):ph?'<span class="ph">［事件］</span>':'')+(m&&m.pos==='suf'?w('M',m.t):'')+(!m&&ph?'<span class="ph">［聳動標題］</span>':'')}
 const SRC=['官方發布','記者採訪','網友爆料','匿名轉傳','內容農場'],SRC_T=[.35,.3,.2,.1,.05],SRC_F=[.05,.1,.25,.3,.3];
@@ -429,9 +457,31 @@ const cx=$('fx').getContext('2d');let P=[];
 function pos(el){const st=$('stage').getBoundingClientRect(),b=el.getBoundingClientRect(),k=st.width/1600;return[(b.left+b.width/2-st.left)/k,(b.top+b.height/2-st.top)/k]}
 function burst(x,y,col,n=16,sp=300){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=R(.3,1)*sp;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-80,l:R(.4,.8),m:.8,col,r:[4,6,8][i%3],g:600})}}
 function ftext(x,y,s,col,sz=28){P.push({x,y,vx:0,vy:-70,l:1,m:1,col,txt:s,sz,g:0})}
-function seek(x1,y1,x2,y2,col){P.push({x:x1+R(-20,20),y:y1+R(-10,10),tx:x2,ty:y2,col,l:.6,m:.6,r:6,home:1})}
+const verificationMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function emitVerificationParticle(progress){
+ if(verificationMotion.matches||!progress)return;
+ const button=$('ver').getBoundingClientRect(),bar=progress.getBoundingClientRect();
+ if(!bar.width||!bar.height)return;
+ const body=progress.closest('#editorBody')?.getBoundingClientRect();
+ const targetY=bar.top+bar.height/2;
+ if(body&&(targetY<body.top||targetY>body.bottom))return;
+ const startX=button.left+button.width/2+R(-16,16),startY=button.top+button.height/3+R(-5,5);
+ const targetX=bar.left+clamp(S.sel.prog/100,.06,.94)*bar.width;
+ const dx=targetX-startX,dy=targetY-startY;
+ const size=Math.round(R(4,10));
+ const particle=document.createElement('i');
+ particle.style.cssText='left:'+(startX-size/2)+'px;top:'+(startY-size/2)+'px;width:'+size+'px;height:'+size+'px;background:'+
+  (Math.random()<.5?'#ffc33a':'#ff5550');
+ $('verifyFx').appendChild(particle);
+ const flight=particle.animate([
+  {transform:'scale(.6)',opacity:0},
+  {transform:'translate('+dx*.45+'px,'+dy*.45+'px) scale(1.18)',opacity:.9,offset:.4},
+  {transform:'translate('+dx+'px,'+dy+'px) scale(.55)',opacity:.15}
+ ],{duration:R(340,480),easing:'ease-out'});
+ flight.onfinish=()=>particle.remove();
+}
 function fx(dt){cx.clearRect(0,0,1600,900);P=P.filter(p=>(p.l-=dt)>0);
- for(const p of P){if(p.home){p.x+=(p.tx-p.x)*Math.min(1,dt*7);p.y+=(p.ty-p.y)*Math.min(1,dt*7)}else{p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}
+ for(const p of P){p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
   cx.globalAlpha=Math.min(1,p.l/p.m*1.5);
   if(p.txt){cx.font=`${p.sz}px VT323,DotGothic16`;cx.textAlign='center';cx.fillStyle='#20303f';cx.fillText(p.txt,Math.round(p.x)+3,Math.round(p.y)+3);cx.fillStyle=p.col;cx.fillText(p.txt,Math.round(p.x),Math.round(p.y))}
   else{cx.fillStyle=p.col;cx.fillRect(Math.round(p.x/4)*4,Math.round(p.y/4)*4,p.r,p.r)}}cx.globalAlpha=1}
@@ -441,7 +491,6 @@ function msg(t,d,k=''){const e=document.createElement('div');e.className='msg '+
 const eI=(n,p)=>clamp(n.imp+(n.impB??0)+(n.factAbsurdity??0)+p/100*BAL.sensImp,1,10);
 const eC=(n,p,check=n)=>check.st==='bad'?check.badCr:
  clamp(check.cr+(n.crB??0)-(n.factAbsurdity??0)-p/100*BAL.sensCr*(has('acad')?.6:1)*(S.fx.sens||1),0,10);
-const f1=v=>(Math.round(v*10)/10).toString();
 function face(kind){const G={happy:['..XXXX..','.XXXXXX.','XXoXXoXX','XXXXXXXX','XoXXXXoX','XXooooXX','.XXXXXX.','..XXXX..'],sad:['..XXXX..','.XXXXXX.','XXoXXoXX','XXXXXXXX','XXooooXX','XoXXXXoX','.XXXXXX.','..XXXX..'],meh:['..XXXX..','.XXXXXX.','XXoXXoXX','XXXXXXXX','XXXXXXXX','XXooooXX','.XXXXXX.','..XXXX..']}[kind];
  const c=kind==='sad'?'#ac3232':kind==='meh'?'#8a6f30':'#b0bf02';let r='';G.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.')r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${ch==='o'?'#fcffd9':c}"/>`}));
  return `<svg width="40" height="40" viewBox="0 0 8 8" shape-rendering="crispEdges">${r}</svg>`}
@@ -454,7 +503,8 @@ function spawn(){const i=S.slots.indexOf(null);if(i<0)return;
  const story=pick(available.length?available:newsData.news),base=story.headline;
  const n={id:++uid,story,base,imp:Math.round(R(1,10)),cr:Math.round(truth?R(4,8):R(2,7)),truth,st:Math.random()<.5?'none':'prog',prog:0,spd:100/R(8,18),life:V==='A'?R(9,12):R(14,18),badCr:0,nw:1};if(S.round>1||S.tut<0){if(Math.random()<(has('tip')?.16:V==='B'&&S.round===2?.15:.08)){n.gold=1;n.imp=Math.random()<.5?9:10;n.life=R(10,12)}}if(V==='C'){n.src=wpick(truth?SRC_T:SRC_F);if(Math.random()<(truth?.15:.55))n.clue=pick(CLUES)}if(V==='B'&&S.fx.gold){S.fx.gold=0;n.gold=1;n.imp=10;n.life=R(12,14)}n.max=n.life;
  n.readerSeconds=Math.floor(R(20,41));
- if(V==='A'){n.who=pick(WHO);n.tip=pick(TIPS).replace('{b}',base);n.initialCr=n.cr}
+ n.initialCr=n.cr;
+ if(V==='A'){n.who=pick(WHO);n.tip=pick(TIPS).replace('{b}',base)}
  S.slots[i]=n;renderRows();if(n.gold){const el=$('r'+n.id);if(el){const[x,y]=pos(el);burst(x,y,'#ffc33a',30,320);ftext(x,y-40,'獨家爆料！','#ffc33a',36)}beep(880,.08,.05,1.5);beep(1320,.12,.04,1.3)}else beep(990,.04,.03)}
 function settlePublishedVerdict(n,announce=true){
  if(n.verdictSettled||canCheck(n))return;
@@ -486,7 +536,7 @@ function settlePublishedVerdict(n,announce=true){
 function finish(n,announce=true){
  if(!canCheck(n))return;
  n.prog=100;
- if(V==='C'&&n.src!==undefined){const k=SRC[n.src];S.srcSeen[k]=S.srcSeen[k]||{t:0,f:0};n.truth?S.srcSeen[k].t++:S.srcSeen[k].f++}
+ if(V==='C'&&n.src!==undefined&&!n.readerCheckRequired){const k=SRC[n.src];S.srcSeen[k]=S.srcSeen[k]||{t:0,f:0};n.truth?S.srcSeen[k].t++:S.srcSeen[k].f++}
  const isActiveCheck=n===S.sel&&!isFabricated(n);
  if(isActiveCheck){holdP=holdK=false;$('ver').classList.remove('down')}
  if(n.truth){n.st='ok';n.cr=R(9,10)}else{n.st='bad';n.badCr=R(0,1)}
@@ -547,6 +597,7 @@ function judge(){const n=S.sel;if(V!=='C'||!S.run||!n)return;const el=$('r'+n.id
  else{S.judge.miss++;S.rep-=4;streakBreak();shake();burst(x,y,'#ff2a2a',30,300);ftext(x,y-40,'誤判！這是真新聞 名譽-4','#ff4a4a',30);beep(200,.25,.07,.6,'sawtooth')}
  if(!checkBankruptcy())close()}
 function close(){
+ $('verifyFx').replaceChildren();
  const previous=S.sel;
  S.sel=null;
  holdP=holdK=false;
@@ -563,7 +614,10 @@ function publish(){const n=S.sel;if(!S.run||!n)return;const sb=$('editorPublish'
  if(V==='A'){
   if(!valid(n)){$('editorHint').textContent='主角、事件、聳動標題各選一張';beep(150,.1,.05);return}
   n.head=head(n);
-  if(isFabricated(n))Object.assign(n,{fabricated:true,truth:false,st:'prog',prog:0,cr:n.initialCr,badCr:0});
+  if(isFabricated(n))n.fabricated=true;
+ }
+ if(n.st==='bad'||n.fabricated){
+  Object.assign(n,{readerCheckRequired:true,truth:false,st:'prog',prog:0,cr:n.initialCr,badCr:0});
  }
  if(n.gold)S.rs.goldPub=(S.rs.goldPub||0)+1;n.p=S.angle;n.views=0;n.likes=0;n.age=0;n.acc=0;n.no=++S.pubN;n.nw=1;n.rd=S.round;
  if(n.st==='none')n.st='prog';
@@ -671,30 +725,53 @@ function renderRows(){
  S.slots.forEach(n=>n&&(n.nw=0));
  if(activeId)$(activeId)?.focus({preventScroll:true});
 }
-function editorHTML(n){
- const p=S.angle,fabricated=isFabricated(n);
- const check=fabricated?{st:'fabricated',cr:n.initialCr}:n;
+function draftStat(label,kind,value){
+ const displayValue=Math.round(value*10)/10;
+ return `<div class="draft-stat ${kind}">
+  <span class="draft-stat-label">${label}</span>
+  <span class="draft-stat-value" aria-hidden="true">${displayValue}</span>
+  <div class="draft-meter" role="meter" aria-label="${label}" aria-valuemin="0" aria-valuemax="10"
+   aria-valuenow="${value}">${'<i></i>'.repeat(10)}</div></div>`;
+}
+function animateDraftMeter(meter,previous){
+ const target=Number(meter.getAttribute('aria-valuenow'));
+ let value=matchMedia('(prefers-reduced-motion: reduce)').matches?target:previous;
+ function step(){
+  if(!meter.isConnected)return;
+  meter.dataset.display=value;
+  for(let i=0;i<10;i++){
+   meter.children[i].style.setProperty('--fraction',clamp(value-i,0,1));
+  }
+  if(value===target)return;
+  value=Math.abs(target-value)<=.5?target:value+Math.sign(target-value)*.5;
+  setTimeout(step,45);
+ }
+ step();
+}
+function editorHTML(n,check){
+ const p=S.angle;
  const source=n.who?`來自 <span class="who">${n.who}</span>`:V==='C'?`<span class="src s${n.src}">${SRC[n.src]}</span>`:'';
  const cards=V==='A'?`<div class="cards">${[['S','主角'],['P','事件'],['M','聳動標題']].map(([k,label])=>`<div class="choices g${k}" role="group" aria-label="${label}">${n.deck.map((c,j)=>c.k===k?`<button class="wc ${n.pk[k]===j?'on':''}" data-c="${j}" type="button" aria-pressed="${n.pk[k]===j}">${htmlText(c.t||'不加修飾')}</button>`:'').join('')}</div>`).join('')}</div>`:'';
  const checkLabel=V==='A'&&hasFactCards(n)?'頭條查證':'原消息查證';
  const status=checkLabel+'：'+verifyLabels[check.st];
  return `<div class="src0"><span>${source}</span></div>
  <div class="hlp ${p>=40?'hot':''}">${V==='A'?head(n,1):htmlText(spin(n.base,p))}</div>
- <div class="editor-details"><div>
- ${V==='C'&&n.clue?`<div class="clue">⚠ ${n.clue}</div>`:''}${cards}
- <div class="cbar">${V==='A'?`<span class="cnt2 ${valid(n)?'ok':''}">選 ${pcnt(n)}/3</span>`:''}
- <span class="chip ci">重大指數 ${f1(eI(n,p))}</span>
- <span class="chip cc">可信度 ${f1(eC(n,p,check))}</span>
- <span class="chip cs">煽動 ${MEASURE_SENSATIONALISM?p+'%':'暫停'}</span></div></div>
+ <div class="editor-details">
+ <div class="editor-draft">
+  ${V==='C'&&n.clue?`<div class="clue">⚠ ${n.clue}</div>`:''}${cards}
+  ${MEASURE_SENSATIONALISM?`<span>煽動 ${p}%</span>`:''}
+ </div>
  <div class="verify-panel" data-state="${check.st}" data-label="${checkLabel}">
   <h3 class="verify-title">查證狀態</h3>
   <span class="verify-icon" role="img" aria-label="${status}" title="${status}"></span>
-  ${fabricated?`<p class="verify-discovery">讀者會在<strong>${Math.ceil(readerCheckTime(n))}</strong>秒發現造假</p>`:
+  ${(check.st==='fabricated'||n.st==='bad')?`<p class="verify-discovery">讀者會在<strong>${Math.ceil(readerCheckTime(n))}</strong>秒發現造假</p>`:
    `<progress class="verify-progress" max="100" value="${Math.floor(n.prog)}" aria-label="${checkLabel}進度"></progress>`}
  </div></div>`;
 }
 function pickCard(j){const n=S.sel;if(!n||!n.deck)return;const c=n.deck[j];
- if(n.pk[c.k]===j){n.pk[c.k]=null;beep(420,.04,.03)}else{n.pk[c.k]=j;beep(700+pcnt(n)*120,.05,.04,1.4)}
+ if(n.pk[c.k]===j)return;
+ n.pk[c.k]=j;
+ beep(1060,.05,.04,1.4);
  if(isFabricated(n)){holdP=holdK=false;$('ver').classList.remove('down')}
  S.angle=calc(n);
  if(valid(n))$('editorHint').textContent='';
@@ -722,18 +799,24 @@ function tickRows(){
  }
 }
 function renderEdit(){
- const n=S.sel, body=$('editorBody');
+ const n=S.sel, body=$('editorBody'),stats=$('draftStats');
  $('deskUI').inert=!!n;
  $('editorOverlay').hidden=!n;
  $('ver').disabled=!S.run||!n||!canCheckDraft(n);
  $('editorPublish').classList.toggle('off',V==='A'&&!!n&&!valid(n));
  const focusedCard=body.contains(document.activeElement)?document.activeElement.dataset.c:undefined;
- body.innerHTML=n?editorHTML(n):'';
+ const previous=Array.from(stats.querySelectorAll('.draft-meter'),meter=>Number(meter.dataset.display));
+ const check=n&&isFabricated(n)?{st:'fabricated',cr:n.initialCr}:n;
+ body.innerHTML=n?editorHTML(n,check):'';
+ stats.innerHTML=n?draftStat('重大指數','impact',eI(n,S.angle))+
+  draftStat('可信度','credibility',eC(n,S.angle,check)):'';
+ stats.querySelectorAll('.draft-meter').forEach((meter,i)=>animateDraftMeter(meter,previous[i]??0));
  if(focusedCard!==undefined)body.querySelector('[data-c="'+focusedCard+'"]')?.focus({preventScroll:true});
 }
+const readerStatus=n=>'查證中 '+Math.ceil(readerTimeLeft(n))+' 秒';
 function postHTML(n){const k=n.st==='bad'||eC(n,n.p)<4?'sad':eC(n,n.p)>=6?'happy':'meh';
  return `<div class="post ${n.st==='bad'?'bad':n.st==='ok'?'ok':''} ${n.nw?'new':''}" id="p${n.id}"><div class="face">${face(k)}</div><div class="h">${htmlText(hd(n))}</div>
- <div class="m"><b>#${n.no}</b><span class="st">${n.st==='bad'?'證實錯誤':n.st==='ok'?'證實正確':MEASURE_SENSATIONALISM?'煽動 '+n.p+'%':'查證中'}</span><span class="vw">看 <span class="v">${n.views}</span> 讚 <span class="lk">${n.likes}</span></span></div>
+ <div class="m"><b>#${n.no}</b><span class="st">${n.st==='bad'?'證實錯誤':n.st==='ok'?'證實正確':n.readerCheckRequired?readerStatus(n):MEASURE_SENSATIONALISM?'煽動 '+n.p+'%':'查證中'}</span><span class="vw">看 <span class="v">${n.views}</span> 讚 <span class="lk">${n.likes}</span></span></div>
  <progress class="verify-progress audience-progress" max="100" value="${Math.floor(n.prog)}" aria-label="讀者查證進度"></progress>
  ${n.cm?`<div class="cm"><i>${n.cm[0]}：</i>${n.cm[1]}</div>`:''}</div>`}
 function renderFeed(){$('scr').innerHTML=S.feed.length?S.feed.slice(0,30).map(postHTML).join(''):'<div class="empty">尚未發布新聞</div>';S.feed.forEach(n=>n.nw=0)}
@@ -745,6 +828,7 @@ function tickFeed(){
   el.querySelector('.v').textContent=n.views;
   el.querySelector('.lk').textContent=n.likes;
   el.querySelector('.audience-progress').value=Math.floor(n.prog);
+   if(n.readerCheckRequired&&canCheck(n))el.querySelector('.st').textContent=readerStatus(n);
  }
 }
 let shown={};
@@ -873,7 +957,10 @@ function loop(ts){const frameTime=Math.min(.05,(ts-last)/1000||0);last=ts;
    advanceCheck(n,false,dt,100/readerCheckTime(n));
    if(checkBankruptcy())return;
   }
-  if(hold){if(Math.random()<.6){const se=$('r'+S.sel.id);if(se){const[a,b]=pos($('ver')),[x,y]=pos(se);seek(a,b,x,y,Math.random()<.5?'#ffc33a':'#ff3a3a')}}if(Math.random()<dt*5)beep(1500,.03,.02)}
+  if(holding()){
+   if(Math.random()<dt*23)emitVerificationParticle(document.querySelector('#editorBody .verify-progress'));
+   if(Math.random()<dt*5)beep(1500,.03,.02);
+  }
   if(S.fever>0){S.fever-=dt;if(S.fever<=0)$('stage').classList.remove('fever')}
   const rate=(BAL.base+S.subs*BAL.clkPerSub)*mult()*(has('push')?1.15:1)*(S.fever>0?2:1)*(S.fx.clk||1);S.cps=0;for(const n of S.feed){n.age+=dt;const rr=postClickRate(n,rate);S.cps+=rr;n.acc+=rr*dt;while(n.acc>=1){n.acc--;click(n)}}
   if(Math.abs(S.repAcc)>=1){const d=Math.trunc(S.repAcc);S.rep=clamp(S.rep+d,MIN_REPUTATION,100);S.repAcc-=d;const[x,y]=pos($('repN'));ftext(x+10,y-20,(d>0?'+':'')+d,d>0?'#ffd34d':'#ff4a4a',30)}
@@ -981,28 +1068,59 @@ function show(h,intro=false){
  const b=box.querySelector('.btn');
  if(b)setTimeout(()=>b.focus({preventScroll:true}),30);
 }
+function countRoundMetrics(summary){
+ const counters=Array.from(summary.querySelectorAll('[data-count]'),element=>({
+  element, target:Number(element.dataset.count)
+ }));
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const start=performance.now();
+ function update(now){
+  if(!summary.isConnected||$('modal').hidden)return;
+  const progress=reduced?1:Math.min(1,Math.max(0,now-start)/1100);
+  for(const {element,target} of counters){
+   element.textContent=Math.floor(target*progress);
+  }
+  if(progress<1)requestAnimationFrame(update);
+ }
+ update(start);
+}
 function endRound(){
  if(checkBankruptcy())return;
  S.run=false;S.time=0;
  if(S.sel)close();
- const timeToVerdict=n=>readerCheckTime(n)*(1-n.prog/100);
- const pending=S.feed.filter(canCheck).sort((a,b)=>timeToVerdict(a)-timeToVerdict(b));
+ const pending=S.feed.filter(n=>canCheck(n)&&!n.readerCheckRequired).sort((a,b)=>readerTimeLeft(a)-readerTimeLeft(b));
  for(const n of pending){
   finish(n,false);
   if(checkBankruptcy())return;
  }
  if(pending.length)renderFeed();
  renderStats(false);
- const K=kpi(S.round),rep=Math.round(S.rep),clicks=S.clk,subs=S.subs;
+ const K=kpi(S.round),clicks=S.clk,subs=S.subs;
  const clickMet=clicks>=K.c,subMet=subs>=K.s,all=clickMet&&subMet;
  S.hist.push(all);
  beep(all?880:220,.3,.07,all?1.5:.6);if(all)for(let i=0;i<5;i++)setTimeout(()=>burst(R(200,1400),R(150,400),['#ffc33a','#d4ef2a','#5d8fe0','#ff7ab0'][i%4],40,400),i*120);
- const row=(l,v,ok)=>`<div><span>${l}</span><b class="${ok?'ok':'no'}">${v} ${ok?'✓':'✕'}</b></div>`,L=S.round>=ROUNDS;
+ const L=S.round>=ROUNDS;
  let misLine='';if(V==='B'){const m=MIS[S.round-1],ok=m.ok();if(ok)m.ap();misLine=`<div style="background:${ok?'#dff2d8':'#ffd9c2'};border:4px solid #20303f;padding:6px 12px;margin-top:6px">今日任務${ok?'完成！':'沒完成'}：${m.t}${ok?'（'+m.rw+'）':''}</div>`}
- const rs=S.rs,dRep=rep-Math.round(rs.rep0);const bestN=S.feed.filter(n=>n.rd===S.round).sort((x,y)=>y.views-x.views)[0];
+ const rs=S.rs;
  const tip=all?'點擊和訂閱都達標！':rs.pubs<12?'多發布幾則新聞，增加點擊和訂閱機會。':!clickMet?'可以優先發布重大指數較高的新聞來增加點擊。':'繼續發布新聞，讓更多讀者有機會訂閱。';
- show(`<h1>第 ${S.round} 局結束：<em>${all?'KPI 全數達標':'有 KPI 沒達標'}</em></h1><div class="res">${row('點擊',clicks+'/'+K.c,clickMet)}${row('訂閱',subs+'/'+K.s,subMet)}</div><div>本局發布 <b>${rs.pubs}</b> 則・證實錯誤 <b class="no">${rs.wrongs}</b> 則・證實正確 <b class="ok">${rs.ok}</b> 則・名譽 ${dRep>=0?'+':''}${dRep}</div>${pending.length?`<div>回合結束時完成查證 ${pending.length} 則。</div>`:''}${misLine}${bestN?`<div>最多點擊：「${htmlText(spin(bestN.base,bestN.p))}」${bestN.views} 次</div>`:''}${rs.worst?`<div class="no">最傷名譽：「${htmlText(rs.worst.t)}」−${rs.worst.loss}</div>`:''}<div style="margin-top:8px;background:#fff;border:4px solid #20303f;padding:8px 12px">建議：${tip}</div>
- ${L?'':'<div>下一局 KPI：點擊 '+kpi(S.round+1).c+'、訂閱 '+kpi(S.round+1).s+'</div>'}<button class="btn" id="nx">${L?'看結局':'開始第 '+(S.round+1)+' 局'}</button>`);
+ function metric(label,value,met,goal){
+  const denominator=goal===undefined?'':'/<small>'+goal+'</small>';
+  const size=value>=1000?' long':'';
+  return `<div><dt>${label}</dt><dd class="${met?'ok':'no'}${size}"><span data-count="${value}">0</span>${denominator}</dd></div>`;
+ }
+ show(`<section class="round-summary">
+  <h1>第${S.round}局結束：<span class="${all?'ok':'no'}">${all?'KPI 全數達標':'有 KPI 沒達標'}</span></h1>
+  <dl class="round-metrics">
+   ${metric('點擊',clicks,clickMet,K.c)}
+   ${metric('訂閱',subs,subMet,K.s)}
+   ${metric('證實錯誤',rs.wrongs,false)}
+   ${metric('證實正確',rs.ok,true)}
+  </dl>
+  ${misLine}
+  <div class="round-tip"><b>建議：</b>${tip}</div>
+  <button class="btn" id="nx">${L?'看結局':'開始第'+(S.round+1)+'局'}</button>
+ </section>`);
+ countRoundMetrics($('box').querySelector('.round-summary'));
  $('nx').onclick=L?ending:(V==='B'?dilemma:V==='A'?next:choosePol)}
 function choosePol(){const pool=POL.filter(p=>!has(p.id)&&(MEASURE_SENSATIONALISM||p.id!=='acad')).sort(()=>Math.random()-.5).slice(0,3);
  show(`<h1>編輯會議：<em>選一個新方針</em></h1><div>方針會一直生效到遊戲結束，選一個最適合你的經營風格。</div><div class="opts">${pool.map(p=>`<button class="opt" data-id="${p.id}"><b>${p.n}</b><small>${p.d}</small></button>`).join('')}</div>`);
@@ -1026,7 +1144,7 @@ function chaos(n,announce=true){const k=2;const t=hd(n);const box=$('chaos');
   for(let j=0;j<3;j++)setTimeout(()=>{beep(R(90,160),.25,.07,.6,'sawtooth');shake()},j*180);
  }
  renderChaos();}
-function renderChaos(){const v=Math.round(S.chaos.reduce((a,c)=>a+c.a,0)),b=$('chaosN');b.style.display=S.chaos.length?'block':'none';$('chaosV').textContent=v}
+function renderChaos(){const v=Math.round(S.chaos.reduce((a,c)=>a+c.a,0)),b=$('chaosN');b.classList.toggle('on',v>0);$('chaosV').textContent=v}
 function chaosFade(){S.chaos.forEach(c=>{c.a*=.5;if(c.el)c.el.style.opacity=c.a});renderChaos()}
 let cdg=null;
 $('chaos').addEventListener('pointerdown',e=>{const el=e.target.closest('.ch');if(!el||!$('modal').hidden)return;e.preventDefault();e.stopPropagation();const[x,y]=stageXY(e);cdg={el,ox:parseFloat(el.style.left)-x,oy:parseFloat(el.style.top)-y,id:e.pointerId};el.classList.add('grab');$('chaos').appendChild(el);try{el.setPointerCapture(e.pointerId)}catch(_){}beep(300,.04,.03)});
